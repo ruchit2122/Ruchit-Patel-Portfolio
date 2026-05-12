@@ -8,6 +8,7 @@ import {
   SiVercel,
   SiClaude,
   SiTailwindcss,
+  SiShopify
 } from "react-icons/si";
 
 
@@ -29,7 +30,7 @@ const Skills = () => {
         data-aos="fade-up"
         data-aos-once="true"
       >
-        <div className="flex flex-wrap lg:gap-x-14 lg:gap-y-10 gap-5 items-center lg:mt-10 mt-5 lg:py-10 w-full justify-center max-w-7xl">
+        <div className="flex flex-wrap lg:gap-x-14 lg:gap-y-10 gap-5 items-center lg:mt-10x mt-5 lg:py-10 w-full justify-center max-w-7xl">
           <SkillCard name="React" Icon={SiReact} />
           <SkillCard name="Typescript" Icon={SiTypescript} />
           <SkillCard name="Javascript" Icon={SiJavascript} />
@@ -38,6 +39,7 @@ const Skills = () => {
           <SkillCard name="Vercel" Icon={SiVercel} />
           <SkillCard name="Claude" Icon={SiClaude} />
           <SkillCard name="Tailwind CSS" Icon={SiTailwindcss} />
+          <SkillCard name="Shopify" Icon={SiShopify} />
         </div>
       </div>
     </div>

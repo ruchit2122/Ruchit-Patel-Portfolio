@@ -1,5 +1,6 @@
 import VirtuantLogo from "../../assets/homepage/Virtuant.png";
 import JinarthLogo from "../../assets/homepage/Jinarth.png";
+import LogamLogo from "../../assets/homepage/logo.avif";
 
 const Experience = () => {
   return (
@@ -11,17 +12,22 @@ const Experience = () => {
         My <span className="font-extrabold">Experience</span>
       </div>
       <div className="flex flex-col lg:px-6 py-10 items-center w-full gap-8">
-        {/* Front End Dev at Jinarth In  */}
+        <ExperienceCard
+          Logo={LogamLogo}
+          Title="Development Executive at Logam Digital PVT LTD."
+          Time="May 2026 - Present"
+          Description="Lead development of client-facing web projects at Logam Digital, primarily building and customizing Shopify storefronts: developing responsive, accessible, component-driven UIs and optimizing performance to improve load times and user experience. Collaborate closely with design, backend, and QA teams to deliver features on schedule, manage client communication and deployments, and instrument analytics to drive product improvements."
+        />
+
         <ExperienceCard
           Logo={JinarthLogo}
           Title="Associate Frontend Developer at Jinarth Infotech"
-          Time="Jan 2025 - Present"
+          Time="Jan 2025 - April 2026"
           Description="At Jinarth Infotech, I lead end to end front end development across 5+ projects spanning Engineering, SaaS, Pharma-tech, and Import-Export domains. My focus is on delivering scalable, high performance user interfaces from concept to deployment, consistently improving application speed and user experience by 15 to 20 percent.
 
           I collaborate closely with cross functional teams to ship features on time, ensuring alignment with client requirements and business objectives. I also streamline front end workflows and optimize code architecture, increasing overall development efficiency by nearly 25 percent while maintaining clean, maintainable standards."
         />
 
-        {/* Full Stack Dev at Careernaksha  */}
         <ExperienceCard
           Logo={VirtuantLogo}
           Title="Jr. Front End Developer at Virtuant Infotech Pvt Ltd"
@@ -31,7 +37,6 @@ const Experience = () => {
           I implemented user centric features based on detailed requirements and real time feedback, increasing landing page engagement and retention by 25 percent. I also optimized development workflows and coding standards, enhancing team productivity and ensuring consistent, high quality feature delivery within deadlines."
         />
 
-        {/*Full Stack Intern  at Careernaksha  */}
         <ExperienceCard
           Logo={VirtuantLogo}
           Title="Front End Developer Intern at Virtuant Infotech Pvt Ltd"

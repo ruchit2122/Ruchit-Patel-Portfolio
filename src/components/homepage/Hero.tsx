@@ -1,4 +1,4 @@
-import DeveloperTextSvg from './../../assets/homepage/developerText.svg';
+// import DeveloperTextSvg from './../../assets/homepage/developerText.svg';
 import SocialIcons from '../other/SocialIcons';
 
 const Hero = () => {
@@ -14,10 +14,10 @@ const Hero = () => {
             <span className="font-extrabold">Ruchit Patel</span>
           </div>
           <div className="w-full flex justify-center items-center gap-4">
-            <span className="font-extrabold min-w-fit">Frontend</span>
-            <span>
+            <span className="font-extrabold min-w-fit">Development Executive</span>
+            {/* <span>
               <img src={DeveloperTextSvg} alt="" className="h-9 lg:h-auto" />
-            </span>
+            </span> */}
           </div>
           <div>
             <span>Based In</span>{' '}
