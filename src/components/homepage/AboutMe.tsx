@@ -14,25 +14,22 @@ const AboutMe = () => {
             About <span className="font-extrabold">Me</span>
           </div>
           <p className="text-zinc-500 mt-5">
-            Hi, I'm Ruchit Patel, a dedicated Front End Developer with a
-            strong passion for building innovative, user-friendly web
-            applications. My expertise spans front-end development, enabling 
-            me to manage projects from initial concept to
-            final deployment with ease.
-          </p> 
-          <p className="text-zinc-500 mt-4">
-            I began my journey into web development by creating a website to
-            showcase my Projects, which quickly sparked a deeper interest in the
-            field. This passion eventually led me to a role as a Front End
-            Developer.
+            Hi, I'm Ruchit Patel, a Development Executive with experience in
+            Shopify and modern web development. I focus on building smooth,
+            business-ready digital experiences that help brands grow and
+            convert better.
           </p>
           <p className="text-zinc-500 mt-4">
-            In addition to web development, I have a background in Graphics Design,
-            starting with the Canva before transitioning to
-            Figma. Over the years, I've done several small freelance projects and
-            participated in Competitons. Although web development is my primary
-            focus, I still enjoy working on graphics, especially when
-            commissioned.
+            My journey started with building websites to showcase my work, and
+            that quickly led me into roles where I could support development,
+            manage execution, and work closely with Shopify stores and online
+            business operations.
+          </p>
+          <p className="text-zinc-500 mt-4">
+            Along with development, I also bring a background in graphics
+            design, which helps me create polished layouts and brand-friendly
+            visuals. I enjoy working across design, development, and Shopify
+            tasks to deliver clean and effective results.
           </p>
         </div>
       </div>
