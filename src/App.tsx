@@ -9,7 +9,13 @@ function App() {
   const [videoEnded, setVideoEnded] = useState(false);
 
   useEffect(() => {
-    AOS.init();
+    AOS.init({
+      once: true,
+      duration: 600,
+      easing: 'ease-out-cubic',
+      offset: 40,
+      disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    });
   }, []);
 
   return (

@@ -4,6 +4,33 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.15s ease;
+  }
+}
+
+/* minimal press animation for every button and link */
+button:active,
+a:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  button:active,
+  a:active {
+    transform: none;
+  }
+}
+
 body {
   width: 100vw;
   overflow-x: hidden;

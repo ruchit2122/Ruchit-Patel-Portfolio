@@ -5,7 +5,7 @@ const AboutMe = () => {
     <div
       id="about"
       className="w-screen flex justify-center items-center lg:px-20 px-4 lg:py-14 py-10">
-      <div className="max-w-7xl flex justify-center w-full lg:gap-20 flex-wrap">
+      <div data-aos="fade-up" className="max-w-7xl flex justify-center w-full lg:gap-20 flex-wrap">
         <div className="w-full max-w-[35rem]">
           <img src={AboutMeImg} alt="" className="w-full" />
         </div>
@@ -14,16 +14,17 @@ const AboutMe = () => {
             About <span className="font-extrabold">Me</span>
           </div>
           <p className="text-zinc-500 mt-5">
-            Hi, I'm Ruchit Patel, a Development Executive with experience in
-            Shopify and modern web development. I focus on building smooth,
-            business-ready digital experiences that help brands grow and
-            convert better.
+            Hi, I'm Ruchit Patel, an AI-first ecommerce engineer. I use Claude,
+            Claude Code and MCP connectors every day to ship Shopify
+            storefronts, web apps, automations and content faster, and I pair
+            frontend work (React, Next.js, Liquid) with tracking, CRM and
+            workflow automation.
           </p>
           <p className="text-zinc-500 mt-4">
-            My journey started with building websites to showcase my work, and
-            that quickly led me into roles where I could support development,
-            manage execution, and work closely with Shopify stores and online
-            business operations.
+            So far that has meant a 26% lift in store conversion, 40% faster
+            storefronts and up to 90% shorter delivery times. Today I look
+            after 10 live brands, from products and inventory to themes and
+            pixel tracking.
           </p>
           <p className="text-zinc-500 mt-4">
             Along with development, I also bring a background in graphics

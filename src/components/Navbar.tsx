@@ -1,4 +1,3 @@
-import { FaHamburger } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { handleSmoothSroll } from "../utils/util";
 
@@ -18,7 +17,7 @@ const FlipText = ({ text }: { text: string }) => (
 
 const Navbar = ({ isMobileMenuOpen, setIsMobileMenuOpen }: MobileMenu) => {
   return (
-    <div className="w-screen flex justify-center lg:px-20 px-4 py-6 fixed bg-white z-50">
+    <div className="w-screen flex justify-center lg:px-20 px-4 py-3 lg:py-6 fixed bg-white z-50 border-b border-zinc-200 lg:border-0">
       <nav className="max-w-7xl w-full flex justify-between items-center text-xl">
         <Link to="/" className="font-bold cursor-pointer">
           Ruchit Patel
@@ -61,14 +60,14 @@ const Navbar = ({ isMobileMenuOpen, setIsMobileMenuOpen }: MobileMenu) => {
           <span
             onClick={() => {
               handleSmoothSroll(
-                "project",
+                "brands",
                 isMobileMenuOpen,
                 setIsMobileMenuOpen,
               );
             }}
             className="nav-flip min-w-fit"
           >
-            <FlipText text="Project" />
+            <FlipText text="Brands" />
           </span>
           <span
             onClick={() => {
@@ -110,14 +109,23 @@ const Navbar = ({ isMobileMenuOpen, setIsMobileMenuOpen }: MobileMenu) => {
           <div className="w-full h-full border border-black rounded absolute bottom-0 right-0 pointer-events-none" />
         </div>
 
-        <div
-          onClick={() => {
-            setIsMobileMenuOpen(true);
-          }}
-          className="lg:hidden"
+        {/* mobile: one menu button, same offset-frame look as the desktop Resume button */}
+        <button
+          type="button"
+          aria-label="Open menu"
+          aria-expanded={isMobileMenuOpen}
+          onClick={() => setIsMobileMenuOpen(true)}
+          className="relative lg:hidden"
         >
-          <FaHamburger />
-        </div>
+          <span className="relative z-10 flex h-11 items-center gap-3 rounded bg-black px-4 text-base font-semibold text-white -translate-x-1 -translate-y-1">
+            Menu
+            <span className="flex w-5 flex-col gap-[5px]" aria-hidden="true">
+              <span className="h-0.5 w-full bg-white" />
+              <span className="h-0.5 w-3/5 self-end bg-white" />
+            </span>
+          </span>
+          <span className="absolute inset-0 rounded border border-black" aria-hidden="true" />
+        </button>
       </nav>
     </div>
   );

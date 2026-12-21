@@ -1,4 +1,6 @@
 import { IconType } from "react-icons";
+import { BiCodeCurly } from "react-icons/bi";
+import { BsTerminal } from "react-icons/bs";
 import {
   SiReact,
   SiTypescript,
@@ -8,7 +10,8 @@ import {
   SiVercel,
   SiClaude,
   SiTailwindcss,
-  SiShopify
+  SiShopify,
+  SiNextdotjs
 } from "react-icons/si";
 
 
@@ -40,6 +43,9 @@ const Skills = () => {
           <SkillCard name="Claude" Icon={SiClaude} />
           <SkillCard name="Tailwind CSS" Icon={SiTailwindcss} />
           <SkillCard name="Shopify" Icon={SiShopify} />
+          <SkillCard name="Next.js" Icon={SiNextdotjs} />
+          <SkillCard name="Liquid" Icon={BiCodeCurly} />
+          <SkillCard name="T3 Code" Icon={BsTerminal} />
         </div>
       </div>
     </div>
