@@ -11,10 +11,11 @@ import { brands, email, phone, resume, roles, socials, stats } from "../data";
 import bag from "../assets/scenes/hero-bag.webp";
 import "../scenes.css";
 
+// [name, icon, brand colour]. Black brand marks (Next.js, Vercel) use white so they show on zinc-900.
 const skills = [
-  ["Shopify", SiShopify], ["Liquid", BiCodeCurly], ["Next.js", SiNextdotjs], ["React", SiReact],
-  ["TypeScript", SiTypescript], ["JavaScript", SiJavascript], ["Tailwind", SiTailwindcss], ["Figma", SiFigma],
-  ["Git", SiGit], ["Vercel", SiVercel], ["Claude", SiClaude], ["T3 Code", BsTerminal],
+  ["Shopify", SiShopify, "#95bf47"], ["Liquid", BiCodeCurly, "#7ab55c"], ["Next.js", SiNextdotjs, "#fff"], ["React", SiReact, "#61dafb"],
+  ["TypeScript", SiTypescript, "#3178c6"], ["JavaScript", SiJavascript, "#f7df1e"], ["Tailwind", SiTailwindcss, "#06b6d4"], ["Figma", SiFigma, "#f24e1e"],
+  ["Git", SiGit, "#f05032"], ["Vercel", SiVercel, "#fff"], ["Claude", SiClaude, "#d97757"], ["T3 Code", BsTerminal, "#fff"],
 ] as const;
 
 // --n is how many screens tall a scene is. n=2 pins it for one screen; anything above 2 is scroll room for its animation.
@@ -152,8 +153,8 @@ const Home = () => {
             <b>Also</b> Shopify CLI, Google Tag Manager, pixel tracking, Pabbly webhooks, REST APIs, Python.
           </p>
           <ul className="abs" id="sk">
-            {skills.map(([name, Icon], i) => (
-              <li key={name} style={{ "--i": i % 6 } as CSSProperties}><Icon aria-hidden="true" />{name}</li>
+            {skills.map(([name, Icon, c], i) => (
+              <li key={name} style={{ "--i": i % 6, "--c": c } as CSSProperties}><Icon aria-hidden="true" />{name}</li>
             ))}
           </ul>
         </div>
