@@ -26,28 +26,32 @@ export const roles = [
     time: "Apr 2026 – Present",
     logo: LogamLogo,
     darkLogo: true, // white logo: needs a dark circle
-    text: "Lifted store conversion by 26% with custom Liquid themes, dynamic product sections and responsive layouts. Cut manual order tracking by 20% with Shopify webhook automations in Pabbly, and use Claude Code with MCP connectors to ship faster.",
+    text: "Shopify storefronts with Liquid themes and dynamic product sections, webhook automations in Pabbly that cut manual order tracking by 20%, and Claude Code with MCP connectors.",
+    metric: ["+26%", "store conversion"],
   },
   {
     title: "Lead Front End Developer",
     company: "Jinarth Infotech",
     time: "Jan 2025 – Apr 2026",
     logo: JinarthLogo,
-    text: "Led frontend delivery for 5+ projects across engineering, SaaS, pharma-tech and import-export. Cut development turnaround by 90% with reusable components and coding standards.",
+    text: "Led frontend delivery for 5+ projects across engineering, SaaS, pharma-tech and import-export, with reusable components and coding standards.",
+    metric: ["90%", "faster delivery"],
   },
   {
     title: "Jr. Front End Developer",
     company: "Virtuant Infotech Pvt. Ltd.",
     time: "Jan 2024 – Dec 2024",
     logo: VirtuantLogo,
-    text: "Built responsive websites, dashboards and interfaces for visa consultancy, marathon and SaaS platforms, improved storefront page performance by 40% and trained interns.",
+    text: "Responsive websites, dashboards and interfaces for visa consultancy, marathon and SaaS platforms; trained interns in frontend development.",
+    metric: ["40%", "faster pages"],
   },
   {
     title: "Web Developer Intern",
     company: "Virtuant Infotech Pvt. Ltd.",
     time: "Jan 2023 – Dec 2023",
     logo: VirtuantLogo,
-    text: "Built and enhanced reusable UI components and interactive features in a live production environment, working with designers, backend developers and QA.",
+    text: "Reusable UI components and interactive features in a live production environment, alongside designers, backend developers and QA.",
+    metric: ["1 yr", "live production"],
   },
 ];
 

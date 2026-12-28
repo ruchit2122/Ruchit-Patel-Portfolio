@@ -18,18 +18,17 @@ const skills = [
   ["Git", SiGit], ["Vercel", SiVercel], ["Claude", SiClaude], ["T3 Code", BsTerminal],
 ] as const;
 
-// --n is how many screens tall a scene is. Past the first two screens (its own, and the one the next scene slides over) is scroll room for its animation.
+// --n is how many screens tall a scene is. n=2 pins it for one screen; anything above 2 is scroll room for its animation.
 const n = (v: number) => ({ "--n": v }) as CSSProperties;
 
 /**
  * Each .sc is a sticky full-screen scene; the next one slides over it.
- * One scroll listener writes each scene's progress (0 → 1) to --p, and CSS does the rest.
+ * One scroll listener writes each scene's progress (0 → 1) to --p and marks scenes "seen"; CSS does the rest.
  */
 function useScenes() {
   useEffect(() => {
     const scenes = [...document.querySelectorAll<HTMLElement>(".sc")];
     const nav = document.getElementById("nav");
-    const track = document.getElementById("trk");
     let raf = 0;
 
     const tick = () => {
@@ -39,24 +38,13 @@ function useScenes() {
       for (const s of scenes) {
         const r = s.getBoundingClientRect();
         // Progress runs over the part of the scene nothing covers: the next scene slides in over its last screen.
+        // A scene with no scroll room of its own counts as finished.
         const span = r.height - vh * (s === scenes[scenes.length - 1] ? 1 : 2);
-        const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+        const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1;
         s.style.setProperty("--p", p.toFixed(4));
+        // Entrance animations start once a scene is half on screen.
+        if (r.top < vh * 0.5) s.classList.add("seen");
         if (r.top <= 30) current = s;
-
-        // Work scene: show one role per slice of the scroll.
-        const steps = s.querySelectorAll<HTMLElement>("[data-step]");
-        const count = s.querySelectorAll(".steps > [data-step]").length;
-        if (count) {
-          const active = Math.min(count - 1, Math.floor(p * count));
-          steps.forEach((el) => el.classList.toggle("on", Number(el.dataset.step) === active));
-          const fol = s.querySelector("#fol b");
-          if (fol) fol.textContent = String(active + 1).padStart(2, "0");
-        }
-        // Brands scene: vertical scroll drives the horizontal track.
-        if (track && s.contains(track)) {
-          track.style.transform = `translate3d(${-p * Math.max(0, track.scrollWidth - window.innerWidth)}px,0,0)`;
-        }
       }
       nav?.classList.toggle("k", current?.dataset.ink === "dark");
     };
@@ -81,7 +69,7 @@ const Home = () => {
       <Nav />
 
       {/* 1 · Hero */}
-      <section className="sc" style={n(3)} id="s0" data-ink="dark">
+      <section className="sc" style={n(2.4)} id="s0" data-ink="dark">
         <div className="in">
           <h1 className="big abs" id="nm"><span>Ruchit</span> <span>Patel</span></h1>
           <div className="abs" id="bag">
@@ -102,7 +90,7 @@ const Home = () => {
       </section>
 
       {/* 2 · Results */}
-      <section className="sc" style={n(3.2)} id="s1">
+      <section className="sc" style={n(2)} id="s1">
         <div className="in">
           <h2 className="big abs">The numbers</h2>
           {stats.map((s, i) => (
@@ -115,44 +103,38 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 3 · Work: one role per scroll slice */}
-      <section className="sc" style={n(6)} id="s2">
+      {/* 3 · Work: the four roles as one timeline */}
+      <section className="sc" style={n(2)} id="s2">
         <div className="in">
           <h2 className="abs" id="wt" aria-label="Work">{"{% "}<i>work</i>{" %}"}</h2>
-          <div className="abs steps">
+          <p className="abs" id="wsub">{"{% for role in experience %}"}</p>
+          <ol className="abs" id="roles">
             {roles.map((r, i) => (
-              <div key={r.time} data-step={i}>
-                <h3>{r.title}</h3>
-                <p className="meta">{r.company} · {r.time}</p>
-                <p>{r.text}</p>
-              </div>
-            ))}
-          </div>
-          <ol className="abs" id="log" aria-hidden="true">
-            <li className="bar"><i /><i /><i /><span>experience.liquid</span></li>
-            {roles.map((r, i) => (
-              <li key={r.time} data-step={i}>
+              <li key={r.time} style={{ "--i": i } as CSSProperties}>
+                <span className="when">{r.time}</span>
                 <img src={r.logo} alt="" className={"darkLogo" in r ? "dk" : undefined} />
-                <span><b>{r.company}</b><br />{r.time}</span>
+                <span className="who"><b>{r.title}</b>{r.company}</span>
+                <span className="what">{r.text}</span>
+                <span className="num"><b>{r.metric[0]}</b>{r.metric[1]}</span>
               </li>
             ))}
           </ol>
-          <p className="abs" id="fol"><b>01</b>of {String(roles.length).padStart(2, "0")} roles</p>
         </div>
       </section>
 
-      {/* 4 · Brands: horizontal track */}
-      <section className="sc" style={n(6)} id="s3">
+      {/* 4 · Brands: one-screen grid */}
+      <section className="sc" style={n(2)} id="s3">
         <div className="in">
-          <div id="trk">
-            <h2>Brands<span>I manage</span></h2>
+          <h2 className="big abs" id="bt">Brands <span>I manage</span></h2>
+          <p className="abs" id="bsub">{brands.length} live stores I build, run and improve: themes, products, tracking and daily updates.</p>
+          <div className="abs" id="grid">
             {brands.map((b, i) => (
-              <a key={b.name} className="bc" href={b.url} target="_blank" rel="noopener noreferrer">
-                <span className="no">{String(i + 1).padStart(2, "0")} / {brands.length}</span>
+              <a key={b.name} className="bc" href={b.url} target="_blank" rel="noopener noreferrer" style={{ "--i": i } as CSSProperties}>
+                <span className="no">{String(i + 1).padStart(2, "0")}</span>
                 <span className="lg"><img src={b.logo} alt={`${b.name} logo`} loading="lazy" /></span>
                 <b>{b.name}</b>
                 <p>{b.detail}</p>
-                <span className="go"><span>{new URL(b.url).hostname.replace("www.", "")}</span><span>Visit ↗</span></span>
+                <span className="go">{new URL(b.url).hostname.replace("www.", "")} ↗</span>
               </a>
             ))}
           </div>
@@ -160,7 +142,7 @@ const Home = () => {
       </section>
 
       {/* 5 · Stack */}
-      <section className="sc" style={n(3)} id="s4" data-ink="dark">
+      <section className="sc" style={n(2)} id="s4" data-ink="dark">
         <div className="in">
           <h2 className="abs" id="st">The stack</h2>
           <SiShopify className="abs" id="bigic" aria-hidden="true" />
@@ -179,7 +161,7 @@ const Home = () => {
       </section>
 
       {/* 6 · About */}
-      <section className="sc" style={n(3)} id="s5" data-ink="dark">
+      <section className="sc" style={n(2)} id="s5" data-ink="dark">
         <div className="in">
           <h2 className="big abs">Built with <span id="red">AI</span></h2>
           <div className="abs" id="term" aria-hidden="true">
@@ -201,7 +183,7 @@ const Home = () => {
       </section>
 
       {/* 7 · Contact */}
-      <section className="sc" style={n(1.6)} id="s6">
+      <section className="sc" style={n(1.3)} id="s6">
         <div className="in">
           <h2 className="big abs">Let's talk</h2>
           <div className="abs" id="cart"><img src={cart} alt="" loading="lazy" /></div>
