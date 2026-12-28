@@ -2,7 +2,7 @@
 /* Scroll scenes: each .sc is one sticky screen and the next one slides over it.
    Scene progress arrives from JS as --p (0 → 1).
    Palette: zinc-900 and white only. White/10 draws every line and surface; text is white at 100/60/40. */
-:root { --bg: #18181b; --line: rgb(255 255 255 / 0.1); --dim: rgb(255 255 255 / 0.6); --faint: rgb(255 255 255 / 0.4); --sans: "sofia-pro", system-ui, sans-serif; --mono: ui-monospace, SFMono-Regular, Menlo, monospace; --g: max(20px, 2.4vw); }
+:root { --bg: #18181b; --line: rgb(255 255 255 / 0.1); --dim: rgb(255 255 255 / 0.6); --faint: rgb(255 255 255 / 0.4); --sans: "Montserrat", system-ui, sans-serif; --mono: ui-monospace, SFMono-Regular, Menlo, monospace; --g: max(20px, 2.4vw); }
 html { scroll-behavior: smooth; }
 .site { background: var(--bg); color: #fff; font: 400 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
 .site a { color: inherit; }
@@ -179,7 +179,7 @@ html { scroll-behavior: smooth; }
   #roles .who { grid-area: who; font-size: 13px; }
   #roles .who b { font-size: 18px; }
   #roles .when { grid-area: when; font-size: 9.5px; }
-  #roles .what { grid-area: what; font-size: 12.5px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  #roles .what { grid-area: what; font-size: 12.5px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   #roles .num { grid-area: num; font-size: 9px; letter-spacing: 0.12em; }
   #roles .num b { font-size: 28px; }
 
