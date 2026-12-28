@@ -1,6 +1,1 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/title-dark.svg">
-    <img src=".github/title-light.svg" alt="and yet i rise." width="520">
-  </picture>
-</p>
+<h1 align="center">𝒶𝓃𝒹 𝓎ℯ𝓉 𝒾 𝓇𝒾𝓈ℯ.</h1>
