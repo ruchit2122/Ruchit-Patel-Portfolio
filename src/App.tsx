@@ -6,7 +6,7 @@ function App() {
   const [videoEnded, setVideoEnded] = useState(false);
 
   return (
-    <div className="bg-white font-[Sora]">
+    <div className="bg-[#18181b]">
       <WelcomeAnimation videoEnded={videoEnded} setVideoEnded={setVideoEnded} />
       {videoEnded && <Home />}
     </div>
