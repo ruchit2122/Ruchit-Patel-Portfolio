@@ -9,7 +9,6 @@ import {
 import Nav from "../components/Nav";
 import { brands, email, phone, resume, roles, socials, stats } from "../data";
 import bag from "../assets/scenes/hero-bag.webp";
-import cart from "../assets/scenes/contact-cart.webp";
 import "../scenes.css";
 
 const skills = [
@@ -69,7 +68,7 @@ const Home = () => {
       <Nav />
 
       {/* 1 · Hero */}
-      <section className="sc" style={n(2.4)} id="s0" data-ink="dark">
+      <section className="sc" style={n(2.4)} id="s0">
         <div className="in">
           <h1 className="big abs" id="nm"><span>Ruchit</span> <span>Patel</span></h1>
           <div className="abs" id="bag">
@@ -106,7 +105,7 @@ const Home = () => {
       {/* 3 · Work: the four roles as one timeline */}
       <section className="sc" style={n(2)} id="s2">
         <div className="in">
-          <h2 className="abs" id="wt" aria-label="Work">{"{% "}<i>work</i>{" %}"}</h2>
+          <h2 className="big abs" id="wt">Experience</h2>
           <p className="abs" id="wsub">{"{% for role in experience %}"}</p>
           <ol className="abs" id="roles">
             {roles.map((r, i) => (
@@ -142,7 +141,7 @@ const Home = () => {
       </section>
 
       {/* 5 · Stack */}
-      <section className="sc" style={n(2)} id="s4" data-ink="dark">
+      <section className="sc" style={n(2)} id="s4">
         <div className="in">
           <h2 className="abs" id="st">The stack</h2>
           <SiShopify className="abs" id="bigic" aria-hidden="true" />
@@ -161,7 +160,7 @@ const Home = () => {
       </section>
 
       {/* 6 · About */}
-      <section className="sc" style={n(2)} id="s5" data-ink="dark">
+      <section className="sc" style={n(2)} id="s5">
         <div className="in">
           <h2 className="big abs">Built with <span id="red">AI</span></h2>
           <div className="abs" id="term" aria-hidden="true">
@@ -185,8 +184,7 @@ const Home = () => {
       {/* 7 · Contact */}
       <section className="sc" style={n(1.3)} id="s6">
         <div className="in">
-          <h2 className="big abs">Let's talk</h2>
-          <div className="abs" id="cart"><img src={cart} alt="" loading="lazy" /></div>
+          <h2 className="big abs">Let's <i>talk</i></h2>
           <dl className="abs" id="ways">
             <a href={`mailto:${email}`}><dt>Email</dt><dd>{email}</dd></a>
             <a href={phone.href}><dt>Phone</dt><dd>{phone.label}</dd></a>
@@ -207,7 +205,7 @@ const MessageForm = () => {
   return (
     <section id="msg">
       <div>
-        <h2>Send a message</h2>
+        <h2>Send a <i>message</i></h2>
         <p className="lead">Need a Shopify store built, fixed or made faster? Tell me about it.</p>
         <p className="soc">
           {socials.map((s) => (
