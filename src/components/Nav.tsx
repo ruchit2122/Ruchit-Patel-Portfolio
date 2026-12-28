@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
+import { CSSProperties, useEffect, useState } from "react";
 import { email, resume, socials } from "../data";
 
 const links = [
   ["Home", "s0"],
-  ["Results", "s1"],
-  ["Work", "s2"],
+  ["Numbers", "s1"],
+  ["Experience", "s2"],
   ["Brands", "s3"],
   ["Stack", "s4"],
   ["About", "s5"],
@@ -31,8 +31,9 @@ const Nav = () => {
         </button>
       </header>
       <nav id="menu" className={open ? "on" : ""} aria-label="Sections">
-        {links.map(([label, id]) => (
-          <a key={id} className="m" href={`#${id}`} onClick={() => setOpen(false)}>
+        {links.map(([label, id], i) => (
+          <a key={id} className="m" href={`#${id}`} onClick={() => setOpen(false)} style={{ "--i": i } as CSSProperties}>
+            <span>{String(i + 1).padStart(2, "0")}</span>
             {label}
           </a>
         ))}

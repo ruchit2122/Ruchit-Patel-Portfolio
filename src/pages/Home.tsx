@@ -9,13 +9,13 @@ import {
 import Nav from "../components/Nav";
 import { brands, email, phone, resume, roles, socials, stats } from "../data";
 import bag from "../assets/scenes/hero-bag.webp";
-import cart from "../assets/scenes/contact-cart.webp";
 import "../scenes.css";
 
+// [name, icon, brand colour]. Black brand marks (Next.js, Vercel) use white so they show on zinc-900.
 const skills = [
-  ["Shopify", SiShopify], ["Liquid", BiCodeCurly], ["Next.js", SiNextdotjs], ["React", SiReact],
-  ["TypeScript", SiTypescript], ["JavaScript", SiJavascript], ["Tailwind", SiTailwindcss], ["Figma", SiFigma],
-  ["Git", SiGit], ["Vercel", SiVercel], ["Claude", SiClaude], ["T3 Code", BsTerminal],
+  ["Shopify", SiShopify, "#95bf47"], ["Liquid", BiCodeCurly, "#7ab55c"], ["Next.js", SiNextdotjs, "#fff"], ["React", SiReact, "#61dafb"],
+  ["TypeScript", SiTypescript, "#3178c6"], ["JavaScript", SiJavascript, "#f7df1e"], ["Tailwind", SiTailwindcss, "#06b6d4"], ["Figma", SiFigma, "#f24e1e"],
+  ["Git", SiGit, "#f05032"], ["Vercel", SiVercel, "#fff"], ["Claude", SiClaude, "#d97757"], ["T3 Code", BsTerminal, "#fff"],
 ] as const;
 
 // --n is how many screens tall a scene is. n=2 pins it for one screen; anything above 2 is scroll room for its animation.
@@ -69,7 +69,7 @@ const Home = () => {
       <Nav />
 
       {/* 1 · Hero */}
-      <section className="sc" style={n(2.4)} id="s0" data-ink="dark">
+      <section className="sc" style={n(2.4)} id="s0">
         <div className="in">
           <h1 className="big abs" id="nm"><span>Ruchit</span> <span>Patel</span></h1>
           <div className="abs" id="bag">
@@ -106,7 +106,7 @@ const Home = () => {
       {/* 3 · Work: the four roles as one timeline */}
       <section className="sc" style={n(2)} id="s2">
         <div className="in">
-          <h2 className="abs" id="wt" aria-label="Work">{"{% "}<i>work</i>{" %}"}</h2>
+          <h2 className="big abs" id="wt">Experience</h2>
           <p className="abs" id="wsub">{"{% for role in experience %}"}</p>
           <ol className="abs" id="roles">
             {roles.map((r, i) => (
@@ -142,7 +142,7 @@ const Home = () => {
       </section>
 
       {/* 5 · Stack */}
-      <section className="sc" style={n(2)} id="s4" data-ink="dark">
+      <section className="sc" style={n(2)} id="s4">
         <div className="in">
           <h2 className="abs" id="st">The stack</h2>
           <SiShopify className="abs" id="bigic" aria-hidden="true" />
@@ -153,15 +153,15 @@ const Home = () => {
             <b>Also</b> Shopify CLI, Google Tag Manager, pixel tracking, Pabbly webhooks, REST APIs, Python.
           </p>
           <ul className="abs" id="sk">
-            {skills.map(([name, Icon], i) => (
-              <li key={name} style={{ "--i": i % 6 } as CSSProperties}><Icon aria-hidden="true" />{name}</li>
+            {skills.map(([name, Icon, c], i) => (
+              <li key={name} style={{ "--i": i % 6, "--c": c } as CSSProperties}><Icon aria-hidden="true" />{name}</li>
             ))}
           </ul>
         </div>
       </section>
 
       {/* 6 · About */}
-      <section className="sc" style={n(2)} id="s5" data-ink="dark">
+      <section className="sc" style={n(2)} id="s5">
         <div className="in">
           <h2 className="big abs">Built with <span id="red">AI</span></h2>
           <div className="abs" id="term" aria-hidden="true">
@@ -185,8 +185,7 @@ const Home = () => {
       {/* 7 · Contact */}
       <section className="sc" style={n(1.3)} id="s6">
         <div className="in">
-          <h2 className="big abs">Let's talk</h2>
-          <div className="abs" id="cart"><img src={cart} alt="" loading="lazy" /></div>
+          <h2 className="big abs">Let's <i>talk</i></h2>
           <dl className="abs" id="ways">
             <a href={`mailto:${email}`}><dt>Email</dt><dd>{email}</dd></a>
             <a href={phone.href}><dt>Phone</dt><dd>{phone.label}</dd></a>
@@ -207,7 +206,7 @@ const MessageForm = () => {
   return (
     <section id="msg">
       <div>
-        <h2>Send a message</h2>
+        <h2>Send a <i>message</i></h2>
         <p className="lead">Need a Shopify store built, fixed or made faster? Tell me about it.</p>
         <p className="soc">
           {socials.map((s) => (
